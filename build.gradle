@@ -1,0 +1,42 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+}
+
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = '1.0.0'
+group = 'net.erutobusiness'
+base { archivesName = 'orb_layer_variants' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    // どちらもコンパイル時だけ。実行時は利用者が入れている本体に当たる
+    compileOnly files('libs/jei.jar')
+    compileOnly files('libs/origins.jar')
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title'   : 'orb_layer_variants',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : 'Orb of Origin: Layer Variants',
+            'Implementation-Version': project.version
+        ])
+    }
+}

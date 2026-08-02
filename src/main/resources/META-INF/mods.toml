@@ -1,0 +1,50 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/erutobusiness"
+
+[[mods]]
+modId="orblayervariants"
+version="1.0.0"
+displayName="Orb of Origin: Layer Variants"
+authors="erutobusiness"
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Client-only JEI helper for the Orb of Origin.
+
+Origins ships no JEI plugin, so JEI shows a single Orb of Origin with no NBT.
+That entry re-rolls every layer at once, and per-layer orbs made by datapack
+recipes are invisible in the item list.
+
+This mod tells JEI to treat the orb's NBT as subtypes and adds one entry per
+origin layer, so each per-layer orb shows up on its own and its recipe is
+reachable from it. Nothing is changed on the server.
+'''
+
+[[dependencies.orblayervariants]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.orblayervariants]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.orblayervariants]]
+    modId="origins"
+    mandatory=true
+    versionRange="[1.20.1-1.10,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.orblayervariants]]
+    modId="jei"
+    mandatory=true
+    versionRange="[15,)"
+    ordering="NONE"
+    side="CLIENT"
