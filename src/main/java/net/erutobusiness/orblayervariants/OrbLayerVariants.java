@@ -32,7 +32,7 @@ public class OrbLayerVariants {
      * These are the two layers that exist in a stock Origins setup.
      */
     private static final String[][] LAYERS = {
-            {"origins:origin", "素性の珠"},
+            {"origins:origin", "種族の珠"},
             {"origins-classes:class", "職業の珠"},
     };
 
