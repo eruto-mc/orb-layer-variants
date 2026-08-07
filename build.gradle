@@ -23,10 +23,18 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
 
+repositories {
+    // CurseForge の任意のファイルを取れる maven（ファイルIDで指す）。
+    maven { url = "https://cursemaven.com" }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
-    // どちらもコンパイル時だけ。実行時は利用者が入れている本体に当たる
-    compileOnly files('libs/jei.jar')
+    // JEI 15.21.0.140 の Forge 版（Modrinth はローダーを区別できない）
+    compileOnly "curse.maven:jei-238222:8512958"
+    // ⚠ **maven にしない。** これは**当部パッチ版**（origins-forge-…-eruto1）で、
+    //    上流を指すと**実際に動くものと違う API でコンパイル**することになる。
+    //    当部パッチ版のソースは eruto-mc/... には無く、instance/mods の実物が正。
     compileOnly files('libs/origins.jar')
 }
 
