@@ -25,14 +25,20 @@ you cannot look up how to craft one.
 
 ## What this does
 
-Two JEI registrations, nothing else:
+Three JEI calls, nothing else:
 
 | Call | Why |
 | - | - |
 | `useNbtForSubtypes(orb)` | Without it JEI collapses every orb into one entry |
 | `addExtraItemStacks(variants)` | The variants exist only as recipe outputs, so nothing else would list them |
+| `removeIngredientsAtRuntime(plainOrb)` | Hides the NBT-less orb, the one that re-rolls **every** layer at once |
 
 Once listed, pressing the recipe key on a variant finds the recipe that makes it.
+
+The third call is safe **only** because of the first: with subtypes registered the no-NBT stack is a
+distinct entry, so removing it leaves the per-layer variants listed. Drop `useNbtForSubtypes` and the
+same call hides every orb. Recipes are untouched either way — the item list is the only thing that
+changes, so a recipe consuming a plain orb still shows it.
 
 ## Note on the NBT
 
