@@ -33,7 +33,7 @@ dependencies {
     // JEI 15.21.0.140 の Forge 版（Modrinth はローダーを区別できない）
     compileOnly "curse.maven:jei-238222:8512958"
     // ⚠ **maven にしない。** これは**当部パッチ版**（origins-forge-…-eruto1）で、
-    //    上流を指すと**実際に動くものと違う API でコンパイル**することになる。
+    //    配布元の jar を指すと**実際に動くものと違う API でコンパイル**することになる。
     //    当部パッチ版のソースは eruto-mc/... には無く、instance/mods の実物が正。
     compileOnly files('libs/origins.jar')
 }
